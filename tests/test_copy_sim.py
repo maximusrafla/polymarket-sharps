@@ -489,7 +489,7 @@ def test_build_bets_frame_preserves_existing_tok_ix(tmp_path, monkeypatch):
 
 # ---------------------------------------------------------------------------
 # The LIVE estimator (`certified` stage). Fixtures are built so the correct
-# answer is known by construction, per CLAUDE.md.
+# answer is known by construction, per SPEC.md.
 # ---------------------------------------------------------------------------
 def test_spread_proxy_charges_the_gap_the_wallet_paid_floored_at_one_tick():
     """The wallet's VWAP sits above the mid; the follower must be charged that gap,

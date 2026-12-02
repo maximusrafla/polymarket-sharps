@@ -1,9 +1,9 @@
-"""Out-of-sample validation — CLAUDE.md "Validation": fit/select on each
+"""Out-of-sample validation — SPEC.md "Validation": fit/select on each
 wallet's first-half bet history, then check whether edge persists in the
-held-out second half. Non-negotiable per CLAUDE.md; rank.py must not run on
+held-out second half. Non-negotiable per SPEC.md; rank.py must not run on
 unvalidated data. See DECISIONS.md for the exact split rule and thresholds.
 
-Every wallet still gets a row here (nothing is dropped, per CLAUDE.md's
+Every wallet still gets a row here (nothing is dropped, per SPEC.md's
 "never remove a wallet from the dataset or ranking" rule) — wallets with too
 little history simply get NaN out-of-sample edge and `edge_persisted=False`,
 which rank.py down-weights via the sample-size term rather than excluding.
@@ -112,7 +112,7 @@ def certification_alpha(scoring: dict) -> float:
         α=0.001 -> 17 wallets @ 10% FDR
 
     Nothing is dropped from the dataset or the ranking by this — only the
-    `edge_persisted` flag moves (CLAUDE.md's never-remove-a-wallet rule)."""
+    `edge_persisted` flag moves (SPEC.md's never-remove-a-wallet rule)."""
     p1 = scoring.get(P1_CFG_SECTION) or {}
     return float(
         p1.get("oos_significance_alpha",
@@ -367,7 +367,7 @@ def compute_oos_validation(ledger: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     `edge_persisted = edge_significant AND edge_magnitude_ok AND edge_markets_ok`.
     Raw and residual, in- and out-of-sample edges plus BOTH p-values are reported
     so luck-decay, the favorite-longshot adjustment, and the clustering correction
-    are all visible. Every wallet keeps a row (nothing is dropped, per CLAUDE.md —
+    are all visible. Every wallet keeps a row (nothing is dropped, per SPEC.md —
     this gates the flag/score, never membership)."""
     scoring = cfg["scoring"]
     oos_split = scoring["oos_split"]

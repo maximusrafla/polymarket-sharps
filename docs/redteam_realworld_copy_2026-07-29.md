@@ -5,7 +5,7 @@
 directions** — that the copy edge is fake, *and* that a real edge was destroyed by
 an over-correction.
 
-**Method.** Read `CLAUDE.md`, `HANDOFF.md`, `docs/redteam_audit_2026-07-26.md`
+**Method.** Read `SPEC.md`, `HANDOFF.md`, `docs/redteam_audit_2026-07-26.md`
 (the standard), `docs/copy_verdict.md`, `docs/copy_lag_simulation.md`,
 `src/copy_sim.py`, `src/realworld_validate.py`, `scripts/audit_persistence_fdr.py`,
 and the frozen cohort definitions. Every

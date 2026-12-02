@@ -30,7 +30,7 @@ implements three of the four metrics in that stack, per (wallet, category) cell:
 change-point detector is a follow-on.)
 
 Everything is a sortable column and additive gate flag — NOTHING is ever dropped
-(CLAUDE.md). READ-ONLY: reads only `data/interim/discovery/`, writes only there.
+(SPEC.md). READ-ONLY: reads only `data/interim/discovery/`, writes only there.
 """
 
 from __future__ import annotations
@@ -253,7 +253,7 @@ def follower_prices(bets: pd.DataFrame, tok: dict, delta: float, bandwidth: floa
 # ---------------------------------------------------------------------------
 
 def _bets_per_month(timestamps: np.ndarray, n: int) -> float:
-    """Frequency, shown but NEVER used as a quality proxy (CLAUDE.md / §2-A:
+    """Frequency, shown but NEVER used as a quality proxy (SPEC.md / §2-A:
     frequency != sample size). NaN when the span is degenerate."""
     if n < 2:
         return float("nan")

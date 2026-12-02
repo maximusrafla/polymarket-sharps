@@ -1,6 +1,6 @@
 # RED TEAM AUDIT — polymarket-sharps (2026-07-26)
 
-**Auditor:** independent adversarial red-team session (fresh chat, no prior context, max effort).
+**Auditor:** independent adversarial review, run with no prior context.
 **Mandate:** assume the project's conclusions are wrong in both directions — that at least one real
 edge was killed by an over-conservative control, and that the surviving positives are overstated.
 Verify everything from primary sources; trust no agent summary.

@@ -1,6 +1,6 @@
 """Tests for scripts/audit_forecaster_null.py — the shuffled-outcome null + BH-FDR
 gate for the Project-2 forecaster table. Hand-built fixtures where the answer is
-known by construction (CLAUDE.md test style). No network.
+known by construction (SPEC.md test style). No network.
 
 The load-bearing invariants:
   - `score_cells` reproduces validate.py's one-sided OOS t-test gate exactly, AND

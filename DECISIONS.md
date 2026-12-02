@@ -1,6 +1,6 @@
 # DECISIONS.md — modeling choices and why
 
-This file records defaults picked where CLAUDE.md left a modeling choice open,
+This file records defaults picked where SPEC.md left a modeling choice open,
 plus things discovered empirically while building against the real API that
 shaped the design. Updated as each pipeline stage was built.
 
@@ -53,7 +53,7 @@ cursor, (b) hits the API's offset ceiling, or (c) reaches
 that consecutive polls overlap**, or trades in the gap are permanently missed
 (there is no way to retrieve them later — they fall outside the next poll's
 10k-row window once enough new trades have prepended). At current volume that
-means roughly every 5 minutes, not once nightly as the original SETUP.md
+means roughly every 5 minutes, not once nightly as the original setup notes
 example crontab suggested — that example has been updated accordingly. The
 compact bet ledger (`data/interim/bet_ledger.parquet`) still accumulates every
 resolved bet forever across runs; only the bulky raw per-poll payload
@@ -464,7 +464,7 @@ back to the specific earlier buys they close, handling partial fills/FIFO vs
 LIFO) — a much larger undertaking than this pass covers.
 
 **Decision:** both BUY and SELL rows are ingested and kept in the bet ledger
-in full (nothing is dropped, per CLAUDE.md), but `features.py` only treats
+in full (nothing is dropped, per SPEC.md), but `features.py` only treats
 BUY rows as scoreable "entries" for the edge / earliness / copy-window
 metrics, since those metrics are inherently about the skill of *entering* a
 position. SELL rows remain in the ledger as descriptive data. This is a scope
@@ -473,7 +473,7 @@ an oversight.
 
 ## Fair value at entry / copy window (src/features.py)
 
-CLAUDE.md leaves "fair value at entry" undefined. Full order-book depth
+SPEC.md leaves "fair value at entry" undefined. Full order-book depth
 history isn't available from these free APIs, so fair value is proxied from
 the trade tape itself:
 
@@ -485,7 +485,7 @@ independent of the (possibly much later) binary resolution.
 
 `copy_window = fair_value - entry_price`. Positive and large means the wallet
 routinely gets in before the market re-prices toward their side — the
-"followable" signal CLAUDE.md describes.
+"followable" signal SPEC.md describes.
 
 ### Forward-price leakage fix (audit 2026-07-18 — see HANDOFF.md)
 
@@ -514,7 +514,7 @@ and ~3.3k wallets that only had near-resolution "fair value" now correctly carry
 ### `earliness` coincides with `copy_window` (not scored separately)
 
 `earliness` uses the same forward-drift proxy at a shorter horizon
-(`scoring.earliness_window_hours`, default 6h). CLAUDE.md intends copy_window
+(`scoring.earliness_window_hours`, default 6h). SPEC.md intends copy_window
 (24h, "where the crowd converged") and earliness (6h, "did price move their way
 right away") as two horizons of one signal. But in this data source, **all
 per-token trades cluster inside 6h**, so the two windows capture identical trades
@@ -540,7 +540,7 @@ capture. The deep backfill found several such wallets among the persisters (one 
 followable room; raise it to demand more). It is deliberately **kept separate from
 skill** (`edge_persisted`) and **not fed into the score** — `copy_window` already
 contributes to the score via `w_copy_window`, so `copyable` is purely a sortable
-filter the user applies, consistent with CLAUDE.md's "flags never alter rank order"
+filter the user applies, consistent with SPEC.md's "flags never alter rank order"
 rule. `report.py` surfaces it per wallet and as an "Actionable set" summary
 (persisted ∩ copyable = the subset for which the copyability question is even
 well posed). On the current ledger 11 of the 14 persisters are copyable (all of the top
@@ -578,7 +578,7 @@ edge** = `resolved_value − E[resolved_value | entry_price]`: how much the wall
 beat the price it actually paid, net of the free favorite-longshot edge available
 to any buyer at that price. A single wallet contributes negligibly to a
 market-wide bin, so the curve is fit on the full sample (leave-one-wallet-out
-would not move a bin mean). Raw edge is still computed and reported (per CLAUDE.md)
+would not move a bin mean). Raw edge is still computed and reported (per SPEC.md)
 but ranking and validation key on skill edge. Skill edge is *not* followable-alpha-
 neutral the way raw edge is: a copier buying the same favorite at 0.7 gets the
 structural edge regardless of whom they copied, so only the residual is worth
@@ -752,7 +752,7 @@ economic-magnitude floor `scoring.min_skill_edge` (default **0.02**, i.e. 2¢)
 reported as separate columns — `edge_significant` (positive and t-test
 p < α) and `edge_magnitude_ok` (held-out skill edge ≥ floor) — with
 `edge_persisted = edge_significant AND edge_magnitude_ok`. The floor is set
-*above* 1¢ deliberately, so the "1¢ at p≈1e-26" cases don't rank. Per CLAUDE.md's
+*above* 1¢ deliberately, so the "1¢ at p≈1e-26" cases don't rank. Per SPEC.md's
 no-drop rule this gates only the flag/score, never dataset membership: a
 magnitude-failed wallet keeps its row and all metrics, just un-flagged. On the
 current ledger this took the persisted set from 21 (significant) to 14 (both
@@ -901,7 +901,7 @@ asserted equal to what the code would record today.
 flag columns. **Metric D keeps the global 0.05** — it runs on the per-bet t-test, it is
 additive descriptive metadata that never sets `edge_persisted`, and it is not part of the
 691-wide certification search this correction is aimed at; `regime_flag` / `regime_watch` /
-`persisted_recent` are asserted invariant under the change. Per CLAUDE.md **no wallet is
+`persisted_recent` are asserted invariant under the change. Per SPEC.md **no wallet is
 dropped**: all 23,956 keep their rows, metrics and rank positions; only the
 `edge_persisted` flag (and through it the `non_persisted_penalty` multiplier) moves.
 
@@ -969,7 +969,7 @@ half by chance, and you would be *selecting* a wallet using the very data you th
 honest routing, not a gate relaxation.**
 
 **Decision (design).** All new columns are additive metadata that never feed the score,
-per CLAUDE.md's flag rule; `edge_persisted` semantics and the certified-set rank order are
+per SPEC.md's flag rule; `edge_persisted` semantics and the certified-set rank order are
 unchanged.
 - **D1 `regime_flag`** (enum, descriptive like `pattern_flag`): `improving` / `decaying` /
   `stable` / `insufficient`, from the sign+significance of (recent − early) residual edge,
@@ -1014,7 +1014,7 @@ pairing recurs across at least `scoring.manufactured_flag_min_markets`
 (default 5) distinct markets, set `manufactured_record_flag = True`. This is a
 concentration heuristic, not proof of common control or intent — the column
 name and report wording both say "flag," never "insider" or "colluding," per
-CLAUDE.md's instruction not to infer intent as fact. It never changes the
+SPEC.md's instruction not to infer intent as fact. It never changes the
 wallet's score or rank.
 
 ## `pattern_flag` (src/features.py)
@@ -1040,7 +1040,7 @@ never feed back into edge/rank.
 
 ## Combining metrics into a score (src/rank.py)
 
-CLAUDE.md's Scoring and Validation sections read as slightly in tension:
+SPEC.md's Scoring and Validation sections read as slightly in tension:
 Validation says "only wallets whose edge survives out-of-sample are
 reported," while Scoring says every wallet is "ingested, scored, and ranked"
 with nothing ever dropped. `validate.py` already resolved this for the
@@ -1058,7 +1058,7 @@ to the bottom instead of being removed.
   than adding a second, redundant sample-size config knob. Approaches 0 for
   thin out-of-sample history, approaches 1 as it grows past `min_sample_size`.
 - `breadth_credit = min(breadth, ranking.breadth_full_credit) / ranking.breadth_full_credit`
-  — soft cap so breadth (CLAUDE.md: "so one lucky event can't dominate")
+  — soft cap so breadth (SPEC.md: "so one lucky event can't dominate")
   down-weights concentrated wallets without needing unbounded market count to
   reach full trust.
 - `persisted_multiplier = 1.0 if edge_persisted else ranking.non_persisted_penalty`
@@ -1069,7 +1069,7 @@ to the bottom instead of being removed.
   it never functions as an exclusion).
 
 `edge_score` is the weighted sum of the out-of-sample-validated edge with the
-other variables CLAUDE.md names as first-class ranking inputs — `copy_window`
+other variables SPEC.md names as first-class ranking inputs — `copy_window`
 is explicit ("Compute per wallet as a first-class ranking variable"),
 `earliness` and `time_consistency` are treated the same way for consistency.
 `time_consistency` is centered on its neutral value (0.5) before weighting so
@@ -1080,7 +1080,7 @@ penalized relative to one confirmed consistent.
 `w_copy_window`, `w_earliness`, `w_time_consistency`) and the two down-weight
 knobs (`breadth_full_credit`, `non_persisted_penalty`) live in `config.yaml`
 so they're tunable without a code change. `manufactured_record_flag` and
-`pattern_flag` are deliberately absent from every term above, per CLAUDE.md's
+`pattern_flag` are deliberately absent from every term above, per SPEC.md's
 "flags MUST NOT feed into the score" rule — they pass through to
 `ranked_wallets.parquet` untouched as metadata columns only.
 
@@ -1106,7 +1106,7 @@ target is never used to build the predictor). Findings on the current ledger:
 and already skill-edge-dominant, which matches the one feature that carries forward
 signal. Precision-tuning weights on ~170 noisy wallets would overfit. `copy_window`
 is retained despite adding little forward prediction because it serves a different,
-product-level purpose (CLAUDE.md's "followable" copy-window signal — how much room
+product-level purpose (SPEC.md's "followable" copy-window signal — how much room
 a copier still has), not future-skill prediction. Re-run `tune_weights.py` as the
 ledger grows; change config weights only if its bootstrap CI ever excludes 0.
 `report.py` surfaces the forward Spearman ("Forward validity") so rank *order* is
@@ -1263,7 +1263,7 @@ Total drawn **2,500**. Per-stratum seed offsets mean resizing one stratum cannot
 reshuffle another's draw. Wallets are fetched biggest-history-first, so if the
 disk budget binds mid-run the most informative wallets are already in.
 
-**Nothing is dropped** (CLAUDE.md): the whole 6,802-wallet frame is persisted to
+**Nothing is dropped** (SPEC.md): the whole 6,802-wallet frame is persisted to
 `pool_census.parquet` with each wallet's stratum, inclusion probability and
 `selected` flag, so the draw is auditable and reweightable rather than implicit.
 
@@ -1359,7 +1359,7 @@ behavior without needing a separate sign check.
 **Alert-once guarantee and crash safety.** `poll_once` takes `fetch_trades`/
 `fetch_price` as injectable parameters (defaulting to the real HTTP-calling
 functions) specifically so its new-position/window/dedup logic is unit
-testable without a network call, per CLAUDE.md's Stage 6 test requirements.
+testable without a network call, per SPEC.md's Stage 6 test requirements.
 `run_watch_loop` persists state to disk after every cycle (survives
 restarts) and never lets a `requests` exception escape — it backs off
 exponentially (capped at `MAX_BACKOFF_SECONDS`) and retries, per the "never

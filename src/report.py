@@ -1,8 +1,8 @@
-"""Human-readable summary of the ranked wallet table. See CLAUDE.md
+"""Human-readable summary of the ranked wallet table. See SPEC.md
 "src/report.py — human-readable summary of the top wallets and why each
 ranks." Reads the full ranked table (nothing was excluded upstream) and
 renders the top `ranking.top_n` wallets to Markdown, with in-sample and
-out-of-sample edge shown side by side per CLAUDE.md's Validation section
+out-of-sample edge shown side by side per SPEC.md's Validation section
 ("Report both ... so the decay is visible"), plus the descriptive
 `manufactured_record_flag`/`pattern_flag` metadata called out where set.
 """
@@ -188,7 +188,7 @@ def render_report(ranked: pd.DataFrame, cfg: dict) -> str:
         "# Polymarket Sharps — Ranked Wallets",
         "",
         f"Showing the top {len(top)} of {len(ranked)} ranked wallets. Every wallet ingested by "
-        "this pipeline is scored and ranked — none are excluded (see CLAUDE.md). Sample sizes "
+        "this pipeline is scored and ranked — none are excluded (see SPEC.md). Sample sizes "
         "reflect resolved bets *observed* during this pipeline's polling window, not necessarily "
         "a wallet's complete trading history (see DECISIONS.md).",
         "",

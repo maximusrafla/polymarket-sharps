@@ -1734,7 +1734,7 @@ def main() -> None:
         print("  median is robust to both. And each of the three is charged the two")
         print("  controls that have killed everything else in this repo: GROSS, then")
         print("  RESID (scored over E[outcome|entry_price], because a wallet's ROI is")
-        print("  mostly a persistent PRICE HABIT — see CLAUDE.md), then NET (the real")
+        print("  mostly a persistent PRICE HABIT — see SPEC.md), then NET (the real")
         print("  per-category taker fee plus one adverse tick, charged PER WALLET so")
         print("  the equal-weight and median views pay costs too).")
         print("  sizeIdx = the pool's OWN median reweighted to the screen's wallet-size")

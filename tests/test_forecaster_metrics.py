@@ -1,6 +1,6 @@
 """Tests for src/forecaster_metrics.py — the Project-2 per-(wallet, category)
 metric stack. Hand-built fixtures where the correct skill edge, copyability, and
-magnitude are known by construction (CLAUDE.md test style).
+magnitude are known by construction (SPEC.md test style).
 
 No network: every test drives the pure scoring functions on small frames.
 """

@@ -154,7 +154,7 @@ POOLED_STRATUM = "rw5_pooled"
 # LEGITIMACY. This amends on better BACKTEST evidence while zero forward
 # observations have RESOLVED, so no forward outcome informed it. The moment one
 # resolves, this list is frozen for good.
-# NOTHING IS DROPPED (CLAUDE.md): the original five stay in the watchlist with
+# NOTHING IS DROPPED (SPEC.md): the original five stay in the watchlist with
 # their per-wallet rows and their registered predictions intact, so the earlier
 # tier remains auditable rather than rewritten away.
 COPY_VALIDATED_STRATUM = "rw5_copyable_v2"
@@ -1061,7 +1061,7 @@ def freeze(cfg: dict | None = None, freeze_ts: int | None = None, force: bool = 
                      "wallet demonstrably paid (docs/copy_verdict.md CORRECTION 2). "
                      f"{POOLED_STRATUM} (all {len(wallets)}) is SECONDARY and is retained "
                      "so that 'the rest fail forward too' stays a falsifiable prediction "
-                     "rather than a quiet exclusion — nothing is dropped, per CLAUDE.md. "
+                     "rather than a quiet exclusion — nothing is dropped, per SPEC.md. "
                      "Neither is ever displaced by whichever wallet looks best once data "
                      "arrives. No further slicing is permitted. "
                      "⚠️ READ `rw5_pooled`'s ABSOLUTE dollars FIRST: the red-team audit of "

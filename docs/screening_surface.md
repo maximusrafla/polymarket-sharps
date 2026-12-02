@@ -51,7 +51,7 @@ Every wallet's resolved BUY bets are time-sorted (stable, as in
 (Dates are the span of the headline screen's own bets; windows are per wallet, so
 they overlap across wallets.) Population: **4,070,091 resolved BUY bets**, 10,821
 wallets with any resolved BUY, of which **1,718** clear `W1>=5 & W2>=5` and are
-screenable. Nothing is dropped, per CLAUDE.md — every wallet is scored and the
+screenable. Nothing is dropped, per SPEC.md — every wallet is scored and the
 flags stay metadata.
 
 CIs resample **clusters, never bets**. Two cluster units are reported and they

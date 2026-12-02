@@ -166,7 +166,7 @@ def test_module_never_names_the_live_arms_artifact_files():
 
 def test_micro_crypto_signals_are_skipped_counted_and_open_no_orders():
     """The whole arm is scoped to slow / real-world markets. A 5-minute up/down
-    coin flip must be recorded (nothing is ever dropped, per CLAUDE.md) and must
+    coin flip must be recorded (nothing is ever dropped, per SPEC.md) and must
     open nothing."""
     signals, orders, _, stats = poll([trade(slug="btc-updown-5m-1738000000",
                                             question="Bitcoin Up or Down?")])

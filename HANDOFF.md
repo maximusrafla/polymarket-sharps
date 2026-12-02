@@ -1,7 +1,7 @@
 # HANDOFF — Polymarket Sharps
 
-Written for a future session starting cold, with no memory of prior chats. Read
-this and `CLAUDE.md` before touching anything. `DECISIONS.md` has the data-source
+Written for a reader starting cold. Read
+this and `SPEC.md` before touching anything. `DECISIONS.md` has the data-source
 and ingest-mechanics reasoning; this file covers *why the analysis is shaped the
 way it is* and *what to be suspicious of*.
 
@@ -145,7 +145,7 @@ dropped** (nothing ever is — see below) but carry a reliability penalty
 ## Why flags are metadata-only and never affect score or rank
 
 `manufactured_record_flag` and `pattern_flag` are **additive columns, nothing
-more.** Per CLAUDE.md's ironclad rule: **every wallet is ingested, scored, and
+more.** Per SPEC.md's ironclad rule: **every wallet is ingested, scored, and
 ranked — nothing is ever dropped, soft-deleted, down-weighted, or filtered out for
 any reason.**
 
@@ -1144,7 +1144,7 @@ copyable ones.
 α=0.05 and their cluster p now sits in [0.005, 0.05). They are the wallets whose held-out
 edge can no longer be distinguished from chance *given how wide the search was* (691
 candidates); the strict null says roughly two thirds of a set this size at α=0.05 is noise,
-but it cannot say which. Per CLAUDE.md they remain fully ingested, scored and ranked, with
+but it cannot say which. Per SPEC.md they remain fully ingested, scored and ranked, with
 every metric intact — they simply carry the `non_persisted_penalty` reliability multiplier
 and are recoverable at any time by sorting on `out_of_sample_cluster_p`. If the ledger
 deepens they can re-certify on their own evidence.
@@ -1202,7 +1202,7 @@ fourth (copy-window forward-price audit) remains open.
   quantile bins (`scoring.price_baseline_bins`); `residual_edge_per_bet` /
   `compute_skill_edge` subtract it. `validate.py` selects/validates on skill edge
   and `rank.py`'s `w_edge` term now uses `out_of_sample_residual_edge`. Raw edge is
-  still computed and reported alongside (per CLAUDE.md).
+  still computed and reported alongside (per SPEC.md).
 - **[DONE] Significance test replaces the sign test.** `validate._oos_significance`
   runs a one-sided t-test (`scipy.stats.ttest_1samp`, `alternative="greater"`); a
   wallet persists only if held-out skill edge is positive **and** its p clears the

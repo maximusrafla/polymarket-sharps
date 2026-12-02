@@ -3,7 +3,7 @@
 **Status:** design spec, not built. Read-only / analysis-only in spirit, same discipline as
 `src/ingest.py` and `src/backfill.py`. Nothing here places trades or touches keys.
 
-**Prereqs to read first:** `CLAUDE.md`, `HANDOFF.md` (esp. the "Edge-left-at-detection
+**Prereqs to read first:** `SPEC.md`, `HANDOFF.md` (esp. the "Edge-left-at-detection
 analysis" verdict), `DECISIONS.md`. This doc assumes the Project-1 machinery (skill/residual edge,
 the significance-gated OOS split, the leakage-guarded forward-price proxy) exists and is trusted; it
 extends that machinery rather than replacing it.
@@ -383,7 +383,7 @@ another beyond bootstrap noise, so **do not hand-declare metric weights**. Proje
   decaying (D). Gates are thresholds with principled bases (significance level, an economic cost floor,
   a liquidity floor) — far more defensible on noisy data than fitted relative weights.
 - **Every metric is an independently-sortable column.** The engine collects everything and hides
-  nothing (CLAUDE.md); the user sorts/filters to their own risk tolerance.
+  nothing (SPEC.md); the user sorts/filters to their own risk tolerance.
 - **Any eventual composite weighting is deferred to forward-validation on richer data.** Extend
   `tune_weights.py`'s leakage-free methodology to the new target: predict each wallet's held-out
   **copyable** edge from its **first-half** features (skill edge, reachability, magnitude, form),
@@ -399,7 +399,7 @@ another beyond bootstrap noise, so **do not hand-declare metric weights**. Proje
   (wallet, category). Reuses `_forward_price_arrays`, `fit_price_baseline`, `expected_outcome`.
 - New `src/rank_forecasters.py`: apply the gates, emit the per-category gated table (leaves Project 1's
   `ranked_wallets.parquet` untouched — the two coexist).
-- Tests (per CLAUDE.md style): a hand-built fixture where the correct copyability, magnitude, and
+- Tests (per SPEC.md style): a hand-built fixture where the correct copyability, magnitude, and
   regime break are known by construction — e.g. a wallet whose edge is fully gone by Δ=60s (copyability
   ≈ 0 despite skill edge > 0), and a wallet with a planted change-point.
 
@@ -443,8 +443,8 @@ wallet, category
 ── A: is it real ───────────────────────────────────────────────
   sample_size, bets_per_month            # frequency shown, never used as a quality proxy
   skill_edge_all, skill_edge_p, edge_persisted
-  in_sample_skill_edge, out_of_sample_skill_edge   # side by side, decay visible (CLAUDE.md)
-  raw_edge_all                           # reported alongside skill edge, per CLAUDE.md
+  in_sample_skill_edge, out_of_sample_skill_edge   # side by side, decay visible (SPEC.md)
+  raw_edge_all                           # reported alongside skill edge, per SPEC.md
 ── B: copyability ──────────────────────────────────────────────
   reachability@60s
   copyable_skill_edge@30s / @60s / @300s  (+ 95% CI, shuffled-null)
@@ -516,7 +516,7 @@ their metrics computed, sorted below, and the gates exposed as boolean columns t
    edge; adopt a composite only if its bootstrap CI excludes 0. *(§2.x.)*
 6. **Re-scope `watch.py`'s watchlist** to the real-world gated set.
 
-## 5. Invariants preserved (non-negotiable, from CLAUDE.md / HANDOFF.md)
+## 5. Invariants preserved (non-negotiable, from SPEC.md / HANDOFF.md)
 
 - **Read-only, analysis-only.** No order placement, no key handling, no chain writes. Discovery and
   scoring only.

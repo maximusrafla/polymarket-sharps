@@ -1,4 +1,4 @@
-# CLAUDE.md — build & operating instructions for Claude Code
+# Build spec
 
 ## What this project is
 An **identification engine** for Polymarket. It ingests public on-chain trade
@@ -85,20 +85,13 @@ edge side by side so the decay is visible.
     configurable cap (default 5 GB).
   - Processed outputs (the ranked table, reports) go to GitHub; the bulky raw cache
     stays local and gitignored.
-- The pipeline is plain Python and runs on a schedule (cron). The model is NOT in
-  the hot loop — it writes and fixes this code; it does not re-reason each run.
+- The pipeline is plain Python and runs on a schedule (cron).
 - Idempotent + incremental: re-running should fetch only new data, not re-pull.
 
 ## Style
 Small, testable functions. A test in `tests/` for every metric in `features.py`
 using a tiny hand-built fixture where the correct edge is known by construction.
 Log decisions to stdout. Keep secrets/config in `config/config.yaml` (gitignored).
-
-## Git workflow
-Commit directly to `master` for read-only analysis, research, and pipeline work —
-this is a solo, fast-moving repo with linear history, and every such change is
-reversible. Don't force-push or rewrite shared history when multiple sessions share
-the working tree; if a push is rejected, `git fetch` and fast-forward.
 
 ---
 

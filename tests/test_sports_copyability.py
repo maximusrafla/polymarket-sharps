@@ -1,7 +1,7 @@
 """Tests for scripts/audit_sports_copyability.py — the metric-B / copyability
 audit of the three slow-cadence sports wallets.
 
-Hand-built fixtures where the answer is known by construction (CLAUDE.md test
+Hand-built fixtures where the answer is known by construction (SPEC.md test
 style). No network, no data files.
 
 The load-bearing invariants:

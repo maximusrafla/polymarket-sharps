@@ -1,4 +1,4 @@
-"""Per-wallet metrics computed from the bet ledger. See CLAUDE.md "Scoring" and
+"""Per-wallet metrics computed from the bet ledger. See SPEC.md "Scoring" and
 DECISIONS.md for the exact formulas and the reasoning behind each modeling
 choice (fair value proxy, earliness vs. copy-window, the two descriptive
 flags). Every wallet present in the ledger gets a row here — nothing is
@@ -29,7 +29,7 @@ def only_buys(ledger: pd.DataFrame) -> pd.DataFrame:
 def compute_edge(bets: pd.DataFrame) -> pd.Series:
     """Mean (resolved_value - entry_price) per wallet, over resolved bets only.
 
-    This is CLAUDE.md's literal "edge over entry price". Kept and reported, but
+    This is SPEC.md's literal "edge over entry price". Kept and reported, but
     the audit (see HANDOFF.md / scripts/audit_persistence.py) showed raw edge is
     dominated by the market's favorite-longshot base rate rather than skill, so
     ranking and validation now key on `skill_edge`/residual edge below instead.

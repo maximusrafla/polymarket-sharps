@@ -10,7 +10,7 @@ time. Yet the chronological OOS persistence gate still fires on ~25% of testable
 cells — 5x the 5% chance rate — with a median +12c edge among survivors. That is
 the signature of SELECTION plus residual per-wallet baseline structure surviving
 the split (the "favorite-longshot survives out-of-sample" failure mode
-CLAUDE.md/HANDOFF flag), searched across ~4.5k testable cells. The analytic
+SPEC.md/HANDOFF flag), searched across ~4.5k testable cells. The analytic
 one-sided t-test the gate uses tests H0: OOS residual mean = 0 — but that null is
 anti-conservative here, because a wallet with a persistent finer-than-baseline
 price preference has a *positive* structural residual with no skill. So we need a

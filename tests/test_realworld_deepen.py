@@ -111,7 +111,7 @@ def test_inclusion_probabilities_reweight_to_the_frame():
 
 
 def test_unselected_wallets_are_retained_not_dropped():
-    """CLAUDE.md: nothing is ever removed from the dataset. The census keeps the
+    """SPEC.md: nothing is ever removed from the dataset. The census keeps the
     whole frame so the sample can be audited and reweighted."""
     frame = rw.assign_strata(_big_activity(200))
     census = rw.draw_sample(frame, target=700)

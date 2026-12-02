@@ -44,7 +44,7 @@ any performance-based ranking moves **zero** wallets.
 
 Frame = discovery wallets with ≥20 bets **and** ≥5 distinct markets. Seed 20260727,
 frozen. The whole frame is persisted to `pool_census.parquet` with every wallet's
-stratum, inclusion probability and `selected` flag — nothing dropped, per CLAUDE.md
+stratum, inclusion probability and `selected` flag — nothing dropped, per SPEC.md
 — so results reweight to the frame by Horvitz–Thompson.
 
 > ⚠️ **The frame is not "real-world Polymarket traders."** It is *wallets with ≥20

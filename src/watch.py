@@ -1,4 +1,4 @@
-"""Stage 6 — real-time monitor. See CLAUDE.md "Stage 6".
+"""Stage 6 — real-time monitor. See SPEC.md "Stage 6".
 
 Watches the top `watch.top_n_wallets` ranked wallets for new BUY positions and
 alerts (stdout + data/alerts.log + optional webhook) while the current market

@@ -11,7 +11,7 @@
     │  (tests/test_paper_trader.py::test_module_has_no_execution_code_path)│
     │  asserts that by scanning this file's source.                        │
     │                                                                      │
-    │  Seatbelts are built now, before they are needed, because CLAUDE.md  │
+    │  Seatbelts are built now, before they are needed, because SPEC.md  │
     │  says they must not be bolted on later: a kill-switch FILE whose     │
     │  presence halts the loop, a per-position notional cap, a cap on      │
     │  simultaneously-open positions, and a --dry-run that is the DEFAULT  │

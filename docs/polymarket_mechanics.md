@@ -240,7 +240,7 @@ Sizes match **exactly** at complementary prices. Buying NO at 0.998 *is* selling
 **None found.** No STP in the docs, the OpenAPI spec, the error-code list, or the V2
 `Trading.sol` (there is no `maker != taker` guard). **[?]/[SRC by absence]**
 
-This is directly relevant to `manufactured_record_flag` in CLAUDE.md: **the protocol does
+This is directly relevant to `manufactured_record_flag` in SPEC.md: **the protocol does
 not prevent a wallet from trading against itself.** Self-dealt records are mechanically
 possible, which supports keeping that flag as a live data-quality concern.
 
@@ -535,7 +535,7 @@ after nine days amid whale-rigging allegations); the **Ukraine mineral deal** ma
 > between UMA voters and Polymarket traders. A wallet showing persistent edge on large,
 > disputable markets may be measuring **governance influence, not forecasting skill** — and
 > that would survive out-of-sample validation exactly the way the favorite-longshot effect
-> did. Per CLAUDE.md's additive-metadata rule, a non-destructive `resolution_dispute_flag`
+> did. Per SPEC.md's additive-metadata rule, a non-destructive `resolution_dispute_flag`
 > from `umaResolutionStatus == 'disputed'` would let the user filter this without dropping
 > any row.
 

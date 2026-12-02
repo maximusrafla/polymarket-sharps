@@ -5,7 +5,7 @@ Result: flat.** Otherwise nothing built. Read-only in spirit, same discipline as
 repo. **Every number marked "measured" was measured 2026-07-22/23 against the real 4,695,081-row
 ledger or live read-only API probes; repro commands in §9.**
 
-**Prereqs:** `CLAUDE.md`, `HANDOFF.md` (esp. the 2026-07-22 edge-decay verdict),
+**Prereqs:** `SPEC.md`, `HANDOFF.md` (esp. the 2026-07-22 edge-decay verdict),
 `DECISIONS.md`, `docs/project2_forecaster_discovery.md`.
 
 ---
@@ -501,7 +501,7 @@ is precisely what §1.5's shuffled null was built to catch, and it must stay poi
 
 ## 7. Build order
 
-Each step commits separately, read-only, per the CLAUDE.md git convention.
+Each step commits separately, read-only, per the SPEC.md git convention.
 
 1. **`market_meta.parquet` + date-sliced Gamma enumeration** — the metadata table (§1.3). Plus the
    free CLOB field capture in `update_resolutions`. Tests on a hand-built fixture with a known

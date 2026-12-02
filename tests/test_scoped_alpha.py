@@ -133,7 +133,7 @@ def test_shipped_alpha_thins_the_certified_set_without_emptying_it():
 
 
 def test_tightening_never_drops_a_wallet_from_the_dataset():
-    """CLAUDE.md's ironclad rule: every wallet keeps its row and its metrics; only
+    """SPEC.md's ironclad rule: every wallet keeps its row and its metrics; only
     the flag moves."""
     ledger = _ledger()
     loose = compute_oos_validation(ledger, _cfg())

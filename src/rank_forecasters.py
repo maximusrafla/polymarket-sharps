@@ -235,7 +235,7 @@ def render_markdown(table: pd.DataFrame, cfg: dict, top_per_category: int = 15,
         "# Project 2 — Copyable Forecasters (per category)",
         "",
         f"{n_cells} (wallet, category) cells over {n_wallets} wallets from the market-first "
-        "discovery tape. Every cell is scored and kept — nothing is dropped (CLAUDE.md); the "
+        "discovery tape. Every cell is scored and kept — nothing is dropped (SPEC.md); the "
         "gates below are additive boolean columns you can relax.",
         "",
         _null_verdict_banner(null_summary, n_null),

@@ -1,6 +1,6 @@
 # RED-TEAM BRIEF — the real-world copy arm (2026-07-29)
 
-**Paste this into a fresh max-effort session.** It is written by the analyst whose
+**Brief for an independent reviewer.** It is written by the analyst whose
 work you are auditing. Treat it as a map of where the bodies are *probably*
 buried, not as a bound on where to dig.
 
@@ -10,7 +10,7 @@ buried, not as a bound on where to dig.
 
 Assume every conclusion below is **wrong in both directions** — that the copy edge
 is fake, *and* that a real edge was destroyed by an over-correction. Re-derive
-every load-bearing number from primary data. Repo discipline: `CLAUDE.md`,
+every load-bearing number from primary data. Repo discipline: `SPEC.md`,
 `HANDOFF.md`, `DECISIONS.md`, and the precedent set by
 `docs/redteam_audit_2026-07-26.md` (a prior audit of this repo, which found the
 then-conclusions "~80% justified and 20% premature" — that is the standard).

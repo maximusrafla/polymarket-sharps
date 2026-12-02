@@ -1,8 +1,8 @@
 """Combine validated per-wallet metrics into a single score and emit the
-ranked table. See CLAUDE.md "Scoring"/"Validation" and DECISIONS.md
+ranked table. See SPEC.md "Scoring"/"Validation" and DECISIONS.md
 "Combining metrics into a score (src/rank.py)" for the exact formula and the
 reasoning behind it. Every wallet present in wallet_validated.parquet gets a
-row and a score here — nothing is dropped, per CLAUDE.md; wallets with thin
+row and a score here — nothing is dropped, per SPEC.md; wallets with thin
 samples, narrow breadth, or edge that didn't survive out-of-sample validation
 are down-weighted toward zero instead of excluded. `manufactured_record_flag`
 and `pattern_flag` are metadata only and never enter the formula.
@@ -36,7 +36,7 @@ def compute_reliability(df: pd.DataFrame, cfg: dict) -> pd.Series:
 def compute_edge_score(df: pd.DataFrame, cfg: dict) -> pd.Series:
     """Weighted combination of the validated out-of-sample **skill (residual)
     edge** — raw edge minus the favorite-longshot base rate, per HANDOFF.md —
-    with the other first-class ranking variables CLAUDE.md calls out
+    with the other first-class ranking variables SPEC.md calls out
     (copy_window, earliness, time_consistency), before reliability down-weighting
     is applied. Missing values (insufficient history) contribute 0 (edge/
     copy_window/earliness) or the neutral midpoint (time_consistency), never a
@@ -50,7 +50,7 @@ def compute_edge_score(df: pd.DataFrame, cfg: dict) -> pd.Series:
     # window lengths, and in this data source they are numerically identical
     # (100% of wallets, corr 1.0) because all per-token trades cluster inside the
     # shorter window. Scoring both would double-count one signal, so only
-    # `copy_window` (CLAUDE.md's first-class variable) enters the score.
+    # `copy_window` (SPEC.md's first-class variable) enters the score.
     # `earliness` is still computed and reported; re-add it here only if a richer
     # history ever makes the two windows genuinely diverge (`w_earliness`).
     return (
@@ -89,7 +89,7 @@ def compute_score(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
 
 def rank_wallets(validated: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     """Score every wallet and sort descending by score. All wallets are kept
-    (per CLAUDE.md); `rank` is simply the 1-indexed sort position."""
+    (per SPEC.md); `rank` is simply the 1-indexed sort position."""
     scored = compute_score(validated, cfg)
     ranked = scored.sort_values("score", ascending=False).reset_index(drop=True)
     ranked.insert(0, "rank", np.arange(1, len(ranked) + 1))

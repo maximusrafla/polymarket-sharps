@@ -157,7 +157,7 @@ scripts/      one-shot audits, each paired with a doc in docs/
 docs/         the write-up for each analysis, including the negative ones
 tests/        fixtures with known answers, no network
 config/       config.example.yaml, copy to config.yaml
-CLAUDE.md     the original build spec
+SPEC.md       the original build spec
 DECISIONS.md  every modelling choice and the measurement that forced it
 HANDOFF.md    the running record, including what was withdrawn and why
 ```
@@ -172,3 +172,7 @@ the edge is a rare tail that neither half observes. Sell-side fills are ingested
 but never scored, because attributing a sell's entry needs position lineage this
 pass does not reconstruct. Three verdicts in the record have no committed script
 and are marked unreproducible in `docs/FRAGILITY_INDEX.md`.
+
+## License
+
+MIT. See `LICENSE`.

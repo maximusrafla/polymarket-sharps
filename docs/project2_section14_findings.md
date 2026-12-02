@@ -151,7 +151,7 @@ findings, together, reframe the first run:
 **Reconciling the two:** the population mean is ~0, but 25% "persist" positive at
 ~12¢. That is the signature of **selection + residual per-wallet baseline structure
 surviving the chronological split** — the "favorite-longshot survives out-of-sample"
-failure mode CLAUDE.md/HANDOFF flagged — searched across hundreds of thousands of
+failure mode SPEC.md/HANDOFF flagged — searched across hundreds of thousands of
 cells, **not** confirmed copyable skill and **not** near-resolution tape bias. The
 "16 undefeated winners" of the first run were undefeated because they are the
 selected tail of a massive multiple-comparison search; full tapes prove it by

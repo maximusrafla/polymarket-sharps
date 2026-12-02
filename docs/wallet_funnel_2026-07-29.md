@@ -31,7 +31,7 @@ attempts are recorded here too, because a filter that failed calibration is
 evidence about the data.
 
 **Nothing is deleted.** Wallets that fail a filter, and wallets that cannot be
-measured by it, are flagged rather than dropped (CLAUDE.md's standing invariant).
+measured by it, are flagged rather than dropped (SPEC.md's standing invariant).
 
 ---
 
